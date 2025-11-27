@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | React Native Developer</title>
+  <style>
+    :root {
+      --primary: #0ea5e9;
+      --primary-dark: #0284c7;
+      --bg: #020617;
+      --bg-light: #0b1220;
+      --card: #020617;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --radius: 14px;
+      --max-width: 1100px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #0b1120 0, #020617 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout */
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(
+        to bottom,
+        rgba(2, 6, 23, 0.9),
+        rgba(2, 6, 23, 0.7),
+        transparent
+      );
+      border-bottom: 1px solid rgba(15, 23, 42, 0.8);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #38bdf8, #0f172a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #e0f2fe;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.4);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-text span:first-child {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .brand-text span:last-child {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 2px;
+      color: #e5e7eb;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, #38bdf8, #22c55e);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: none;
+    }
+
+    /* Mobile menu */
+
+    .menu-toggle {
+      display: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .menu-toggle span,
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      display: block;
+      width: 16px;
+      height: 2px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      position: relative;
+      transition: 0.2s;
+    }
+
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+    }
+
+    .menu-toggle span::before {
+      top: -5px;
+    }
+
+    .menu-toggle span::after {
+      top: 5px;
+    }
+
+    .menu-open span {
+      background: transparent;
+    }
+
+    .menu-open span::before {
+      transform: translateY(5px) rotate(45deg);
+    }
+
+    .menu-open span::after {
+      transform: translateY(-5px) rotate(-45deg);
+    }
+
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 0.5rem 0 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .mobile-nav a {
+      padding: 0.4rem 0;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.7);
+    }
+
+    /* Hero */
+
+    .hero {
+      padding: 3.5rem 0 2.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .eyebrow-pill {
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.6);
+      background: radial-gradient(circle at 10% 0, #0f172a, #020617);
+      color: #bae6fd;
+      font-size: 0.7rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 span.highlight {
+      background: linear-gradient(to right, #38bdf8, #22c55e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 34rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      font-size: 0.8rem;
+      margin-bottom: 1.5rem;
+      color: #9ca3af;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.18s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at 20% 0, #38bdf8, #0369a1);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #e0f2fe;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 32px rgba(56, 189, 248, 0.8);
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.9);
+      border-color: rgba(55, 65, 81, 0.8);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(148, 163, 184, 0.9);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .hero-footnote {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Hero card */
+
+    .hero-card {
+      border-radius: 1.25rem;
+      border: 1px solid rgba(30, 64, 175, 0.9);
+      background: radial-gradient(circle at 0 0, #1d283a, #020617 60%);
+      padding: 1.3rem 1.2rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.9);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      opacity: 0.2;
+      background: radial-gradient(circle at 0 0, #38bdf8, transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero-card-inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      align-self: flex-start;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 197, 94, 0.7);
+      padding: 0.25rem 0.65rem;
+      background: rgba(15, 23, 42, 0.9);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #bbf7d0;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.9);
+    }
+
+    .hero-avatar {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .avatar-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      border: 2px solid rgba(56, 189, 248, 0.8);
+      background: radial-gradient(circle at 30% 0, #38bdf8, #020617);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #e0f2fe;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.8);
+    }
+
+    .hero-avatar-text span:first-child {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .hero-avatar-text span:last-child {
+      font-size: 0.78rem;
+      color: #9ca3af;
+    }
+
+    .hero-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.7rem;
+    }
+
+    .chip {
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(75, 85, 99, 0.85);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      white-space: nowrap;
+    }
+
+    .hero-stat-row {
+      display: flex;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .hero-stat {
+      flex: 1;
+      border-radius: 0.9rem;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 0.55rem 0.7rem;
+      background: radial-gradient(circle at 0 0, #0f172a, #020617);
+    }
+
+    .hero-stat-label {
+      font-size: 0.7rem;
+      color: #9ca3af;
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-stat-value {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .hero-foot-chip {
+      font-size: 0.74rem;
+      color: #9ca3af;
+      display: inline-flex;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .hero-foot-chip span {
+      font-size: 0.7rem;
+      padding: 0.05rem 0.45rem;
+      border-radius: 999px;
+      border: 1px solid rgba(73, 99, 205, 0.85);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    /* Sections */
+
+    section {
+      padding: 2.75rem 0;
+      border-top: 1px solid rgba(15, 23, 42, 0.95);
+    }
+
+    .section-header {
+      margin-bottom: 1.7rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .about-text {
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .about-text p + p {
+      margin-top: 0.7rem;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.1rem;
+    }
+
+    .about-highlight {
+      border-radius: 0.9rem;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+      padding: 0.55rem 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    .about-highlight span {
+      display: block;
+      font-size: 0.7rem;
+      color: #9ca3af;
+    }
+
+    .about-highlight strong {
+      font-size: 0.95rem;
+    }
+
+    .about-card {
+      border-radius: 1rem;
+      border: 1px solid rgba(30, 64, 175, 0.8);
+      padding: 1rem;
+      background: radial-gradient(circle at 100% 0, #1d283a, #020617);
+      font-size: 0.85rem;
+      color: #e5e7eb;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.9);
+    }
+
+    .about-card-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .about-card-pill {
+      display: inline-flex;
+      font-size: 0.7rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.7);
+      color: #bae6fd;
+      margin-bottom: 0.6rem;
+    }
+
+    .stack-badges {
+      margin-top: 0.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .stack-badges span {
+      font-size: 0.72rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    /* Skills */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+
+    .skill-pill {
+      border-radius: 999px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: rgba(15, 23, 42, 0.95);
+      padding: 0.4rem 0.8rem;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* Projects */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .project-card {
+      border-radius: 1rem;
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      background: rgba(15, 23, 42, 0.96);
+      padding: 0.9rem 0.9rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.84rem;
+    }
+
+    .project-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.2rem;
+      font-size: 0.72rem;
+    }
+
+    .project-link {
+      margin-top: 0.3rem;
+      font-size: 0.8rem;
+      color: #38bdf8;
+    }
+
+    /* Experience */
+
+    .experience-list {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr);
+      gap: 1rem;
+      font-size: 0.86rem;
+    }
+
+    .exp-time {
+      font-size: 0.78rem;
+      color: #9ca3af;
+    }
+
+    .exp-role {
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+
+    .exp-company {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-bottom: 0.25rem;
+    }
+
+    .exp-points {
+      list-style: disc;
+      padding-left: 1.1rem;
+      margin-top: 0.15rem;
+    }
+
+    .exp-points li {
+      margin-bottom: 0.15rem;
+    }
+
+    /* Contact */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+      gap: 2rem;
+    }
+
+    .contact-text {
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .contact-text p + p {
+      margin-top: 0.6rem;
+    }
+
+    form {
+      display: grid;
+      gap: 0.7rem;
+      font-size: 0.85rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border-radius: 0.7rem;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text);
+      padding: 0.45rem 0.7rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(56, 189, 248, 0.9);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5);
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    footer {
+      border-top: 1px solid rgba(15, 23, 42, 0.95);
+      padding: 1.1rem 0 2rem;
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .footer-links a {
+      font-size: 0.78rem;
+      color: #9ca3af;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 2.75rem;
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .mobile-nav.show {
+        display: flex;
+      }
+
+      .hero {
+        padding-top: 2.2rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .about-highlights {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .exp-item {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .skills-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .about-highlights {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header / Nav -->
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <div class="nav-left">
+          <div class="logo-circle">YD</div>
+          <div class="brand-text">
+            <span>Yeshu Deshmukh</span>
+            <span>React Native Developer</span>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <button class="menu-toggle" aria-label="Toggle navigation">
+          <span></span>
+        </button>
+      </nav>
+      <div class="mobile-nav" id="mobileNav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-pill">React Native & Mobile</span>
+          <span>Portfolio</span>
+        </div>
+        <h1>
+          Hi, I'm <span class="highlight">Yeshu</span>,<br />
+          a React Native Developer building clean, fast apps.
+        </h1>
+        <p class="hero-subtitle">
+          I have over 3 years of experience building end-to-end mobile
+          applications — from UI and state management to API integration,
+          performance optimization, and Play Store releases.
+        </p>
+
+        <div class="hero-meta">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            AVAILABLE FOR FULL-TIME
+          </div>
+          <span>Based in India</span>
+          <span>End-to-End App Delivery</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#" class="btn btn-primary">Download CV</a>
+          <a href="#contact" class="btn btn-ghost">Contact Me</a>
+        </div>
+
+        <p class="hero-footnote">
+          Open to React Native / Mobile Developer roles (remote or onsite).
+        </p>
+      </div>
+
+      <aside class="hero-card">
+        <div class="hero-card-inner">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            CURRENT FOCUS
+          </div>
+          <div class="hero-avatar">
+            <div class="avatar-circle">YD</div>
+            <div class="hero-avatar-text">
+              <span>React Native Specialist</span>
+              <span>3+ years · Cross-platform apps</span>
+            </div>
+          </div>
+          <div class="hero-card-tags">
+            <span class="chip">React Native</span>
+            <span class="chip">TypeScript</span>
+            <span class="chip">Redux</span>
+            <span class="chip">REST APIs</span>
+            <span class="chip">Play Store</span>
+          </div>
+          <div class="hero-stat-row">
+            <div class="hero-stat">
+              <div class="hero-stat-label">Experience</div>
+              <div class="hero-stat-value">3.3+ years</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-label">Shipped apps</div>
+              <div class="hero-stat-value">8+ live apps</div>
+            </div>
+          </div>
+          <div class="hero-foot-chip">
+            Recent work:
+            <span>Student social app · Skyrift</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">About</h2>
+        <p class="section-kicker">
+          A short overview of who I am and how I work.
+        </p>
+      </div>
+      <div class="about-grid">
+        <div>
+          <div class="about-text">
+            <p>
+              I'm a React Native Developer with 3+ years of experience building
+              cross-platform mobile applications. I handle complete app
+              lifecycles — from requirement analysis and UI development to
+              state management, backend integration, testing, and publishing.
+            </p>
+            <p>
+              I care about clean architecture, performance, and creating smooth
+              user experiences. I'm comfortable owning features end-to-end and
+              collaborating with designers, backend developers, and QA.
+            </p>
+          </div>
+          <div class="about-highlights">
+            <div class="about-highlight">
+              <span>Experience</span>
+              <strong>3.3+ years</strong>
+            </div>
+            <div class="about-highlight">
+              <span>Platforms</span>
+              <strong>Android & iOS</strong>
+            </div>
+            <div class="about-highlight">
+              <span>Specialization</span>
+              <strong>React Native</strong>
+            </div>
+          </div>
+        </div>
+        <aside class="about-card">
+          <div class="about-card-pill">Core stack</div>
+          <div class="about-card-title">
+            Modern, production-ready React Native setup
+          </div>
+          <p>
+            I work with the latest React Native ecosystem: hooks, functional
+            components, TypeScript, and clean state management patterns.
+          </p>
+          <div class="stack-badges">
+            <span>React Native</span>
+            <span>TypeScript / ES6</span>
+            <span>Redux / Zustand</span>
+            <span>React Navigation</span>
+            <span>REST / GraphQL APIs</span>
+            <span>Firebase / Push Notifications</span>
+            <span>Play Store & App Store</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Skills</h2>
+        <p class="section-kicker">
+          Technologies and tools I use to build and ship apps.
+        </p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-pill">React Native</div>
+        <div class="skill-pill">JavaScript (ES6+)</div>
+        <div class="skill-pill">TypeScript</div>
+        <div class="skill-pill">Redux / Redux Toolkit</div>
+        <div class="skill-pill">React Navigation</div>
+        <div class="skill-pill">REST APIs</div>
+        <div class="skill-pill">GraphQL (basic)</div>
+        <div class="skill-pill">Firebase / Auth</div>
+        <div class="skill-pill">Push Notifications</div>
+        <div class="skill-pill">Android Studio</div>
+        <div class="skill-pill">Xcode</div>
+        <div class="skill-pill">Git / GitHub</div>
+        <div class="skill-pill">CI/CD (Fastlane basics)</div>
+        <div class="skill-pill">Play Store Release</div>
+        <div class="skill-pill">Performance Optimization</div>
+        <div class="skill-pill">Debugging & Profiling</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Projects</h2>
+        <p class="section-kicker">
+          Selected work that shows my experience with real apps.
+        </p>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-meta">
+            <span>Skyrift</span>
+            <span>Student Social App</span>
+          </div>
+          <h3 class="project-title">Skyrift – Student Social Platform</h3>
+          <p>
+            A social media app for students with reels, photo sharing, and a
+            clean sky-blue themed UI, built with React Native.
+          </p>
+          <div class="project-tags">
+            <span class="chip">React Native</span>
+            <span class="chip">Firebase</span>
+            <span class="chip">Reels / Media</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-meta">
+            <span>Productivity</span>
+            <span>Mobile</span>
+          </div>
+          <h3 class="project-title">TaskFlow – Productivity App</h3>
+          <p>
+            A task management app with offline support, local storage, and
+            smooth animations using React Native Reanimated.
+          </p>
+          <div class="project-tags">
+            <span class="chip">React Native</span>
+            <span class="chip">AsyncStorage</span>
+            <span class="chip">Animations</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-meta">
+            <span>E-commerce</span>
+            <span>Mobile</span>
+          </div>
+          <h3 class="project-title">ShopEase – E-commerce App</h3>
+          <p>
+            An e-commerce app with product listing, cart, authentication, and
+            order tracking integrated via RESTful APIs.
+          </p>
+          <div class="project-tags">
+            <span class="chip">React Native</span>
+            <span class="chip">Redux</span>
+            <span class="chip">REST API</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Experience</h2>
+        <p class="section-kicker">
+          Roles where I built, shipped, and maintained React Native apps.
+        </p>
+      </div>
+      <div class="experience-list">
+        <div class="exp-item">
+          <div class="exp-time">2022 – Present</div>
+          <div>
+            <div class="exp-role">React Native Developer</div>
+            <div class="exp-company">[Current / Recent Company]</div>
+            <ul class="exp-points">
+              <li>
+                Built and maintained cross-platform apps using React Native,
+                integrating REST APIs and third-party SDKs.
+              </li>
+              <li>
+                Improved app performance, reduced crashes, and optimized bundle
+                size for faster load times.
+              </li>
+              <li>
+                Worked closely with designers and backend teams to deliver
+                features end-to-end.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-time">2020 – 2022</div>
+          <div>
+            <div class="exp-role">Mobile App Developer</div>
+            <div class="exp-company">[Previous Company]</div>
+            <ul class="exp-points">
+              <li>
+                Developed Android apps and gradually transitioned to React
+                Native for cross-platform development.
+              </li>
+              <li>
+                Implemented authentication, push notifications, and in-app
+                navigation flows.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-kicker">
+          Let's talk about your project or an open role.
+        </p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-text">
+          <p>
+            I'm actively looking for opportunities as a React Native / Mobile
+            App Developer. If you have a role, freelance work, or a project idea
+            you'd like to discuss, feel free to reach out.
+          </p>
+          <p>
+            You can contact me using the form or directly at:
+            <br />
+            <strong>Email:</strong> your.email@example.com<br />
+            <strong>LinkedIn:</strong> linkedin.com/in/your-profile
+          </p>
+        </div>
+        <form onsubmit="event.preventDefault(); alert('This is a demo form. Connect this to your backend or email service.');">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Your name" required />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Tell me about your project..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Yeshu Deshmukh. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="#home">Back to top</a>
+        <a href="#">GitHub</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.querySelector(".menu-toggle");
+    const mobileNav = document.getElementById("mobileNav");
+
+    menuBtn.addEventListener("click", () => {
+      mobileNav.classList.toggle("show");
+      menuBtn.classList.toggle("menu-open");
+    });
+
+    // Close mobile nav on link click
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileNav.classList.remove("show");
+        menuBtn.classList.remove("menu-open");
+      });
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", function (e) {
+        const targetId = this.getAttribute("href").substring(1);
+        const target = document.getElementById(targetId);
+        if (target) {
+          e.preventDefault();
+          window.scrollTo({
+            top: target.offsetTop - 70,
+            behavior: "smooth",
+          });
+        }
+      });
+    });
+
+    // Year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
